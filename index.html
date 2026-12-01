@@ -59,6 +59,11 @@ section h2{font-size:18px;margin:22px 0 8px}
 section ul{padding-left:20px;margin:6px 0}
 section li{margin:3px 0}
 .hidden{display:none}
+nav.site{background:#111;padding:0 16px;overflow-x:auto}
+nav.site .in{max-width:1080px;margin:0 auto;display:flex;gap:2px;white-space:nowrap}
+nav.site a{color:#c6d9bf;text-decoration:none;padding:10px 12px;font-size:14px;border-bottom:3px solid transparent}
+nav.site a:hover{color:#fff}
+nav.site a[aria-current="page"]{color:#fff;border-bottom-color:#f8cb46;font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 12px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#1c1b17;font-weight:600}
@@ -72,6 +77,7 @@ th.s[data-dir="desc"]::after{content:" ▼"}
 </style>
 </head>
 <body>
+<nav class="site"><div class="in"><a href="" aria-current=page>Ranking</a><a href="contender-podiums/">Contender podiums</a><a href="pro-review/">Pro review</a><a href="basel-seeding/">Basel seeding</a></div></nav>
 <header><div class="in">
   <div class="badge">Temporary preview, not official</div>
   <h1>2026 ranking <span>under the 2027 model</span></h1>
