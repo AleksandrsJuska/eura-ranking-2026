@@ -85,7 +85,7 @@ th.s[data-dir="desc"]::after{content:" ▼"}
 </style>
 </head>
 <body>
-<nav class="site"><div class="in"><a href="" aria-current=page>Ranking</a><a href="contender-podiums/">Contender podiums</a><a href="pro-review/">Pro review</a><a href="seeding/">Seeding examples</a><a href="simulation/">Basel #2 simulation</a><a href="compare/">v1 vs v2</a><span class="ver"><span class="vl">Scoring</span><a href="" aria-current=true title="Contender 1st 103 · 2nd 101 · 3rd 100 (the board&#x27;s Past Contender table)">v1</a><a href="v2/" title="Contender 1st 156 · 2nd 145 · 3rd 136 (= Pro 25–28 / 29–32 / 33–35); 4th and below unchanged">v2</a></span></div></nav>
+<nav class="site"><div class="in"><a href="" aria-current=page>Ranking</a><a href="contender-podiums/">Contender podiums</a><a href="pro-review/">Pro review</a><a href="seeding/">Seeding examples</a><a href="simulation/">Basel #2 simulation</a><a href="compare/">2026 v1 vs v2</a><span class="ver"><span class="vl">Re-scoring 2026</span><a href="" aria-current=true title="Contender 1st 103 · 2nd 101 · 3rd 100 (the board&#x27;s Past Contender table)">v1</a><a href="v2/" title="Contender 1st 156 · 2nd 145 · 3rd 136 (= Pro 25–28 / 29–32 / 33–35); 4th and below unchanged">v2</a></span></div></nav>
 <header><div class="in">
   <div class="badge" id="badge">Temporary preview, not official</div>
   <h1>2026 ranking <span>under the 2027 model</span></h1>
@@ -132,7 +132,7 @@ const CUT = {open:100, women:50};
 const plink = r => String(r.id).startsWith("noid") ? "#" : PZ + r.id + (r.slug ? "-" + encodeURIComponent(r.slug) : "");
 let tab = "open";
 
-if (D.scoring) document.getElementById("badge").textContent = "Temporary preview, not official · scoring " + D.scoring.version;
+if (D.scoring) document.getElementById("badge").textContent = "Temporary preview, not official · re-scoring 2026 " + D.scoring.version;
 document.getElementById("hdrmeta").textContent =
   `PlayerZone data fetched ${D.fetched}${D.current?`; current ranking ${D.current.fetched}`:""}. ${D.players} players · ${D.open.length} on the Open rating · ${D.women.length} on the Women rating.`;
 
@@ -231,7 +231,7 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
   document.getElementById("how").innerHTML = `
   <h2>Rules used</h2>
   <ul>
-   <li><b>ETS events</b> (Bucharest, Budapest, Göteborg, Toulouse, Championship Basel): Past Pro table for Pro (1st 1,000 … 36th+ 118), Past Contender table for Contender, <b>scoring ${esc(D.scoring ? D.scoring.version : "v1")}</b>: ${esc(D.scoring ? D.scoring.contender : "1st 103")} (97th+ 13).</li>
+   <li><b>ETS events</b> (Bucharest, Budapest, Göteborg, Toulouse, Championship Basel): Past Pro table for Pro (1st 1,000 … 36th+ 118), Past Contender table for Contender, <b>re-scoring 2026 ${esc(D.scoring ? D.scoring.version : "v1")}</b>: ${esc(D.scoring ? D.scoring.contender : "1st 103")} (97th+ 13).</li>
    <li><b>ETS Championship Basel:</b> Elite takes places 1–16, Pro continues from place 17 (Pro 1st = 181), Contender as usual.</li>
    <li><b>Sanctioned events</b>, Open only (Mallorca, Vienna, Bologna, Kortrijk) plus Kortrijk Women: the Past table × the factor for the category's size (Pro + Contender teams): 16–31 ×0.30, 32–47 ×0.35, 48+ ×0.40; Kortrijk Women ×0.30 (15 teams). Rounded to whole points. A Pro division needs at least 8 Pro teams to earn points, so Vienna Pro (6) and Bologna Pro (5) score nothing.</li>
    <li><b>Ties share:</b> tied places get the average of their places' values.</li>
