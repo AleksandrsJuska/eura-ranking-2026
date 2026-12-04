@@ -46,6 +46,12 @@ a{color:var(--green-700)}
 td a{color:inherit}
 .y{color:var(--up);font-weight:600}.n{color:var(--down);font-weight:600}.m{color:var(--muted)}
 tr.mv td{background:rgba(255,196,0,.10)}
+td.team{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;color:var(--green-700,#2f5d2a);text-decoration:underline dotted}
+tr.det>td{background:var(--green-25);white-space:normal}
+.det .pl{display:inline-block;vertical-align:top;margin:4px 24px 8px 0}
+.det table{font-size:13px}.det td,.det th{padding:3px 8px}
+.det tr.cnt td{font-weight:600}.det tr.sim td{color:#a15c00}
+.det thead th{position:static;box-shadow:none}
 .tw thead th{position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--line)}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--green-50);margin:0 2px}
 .tag.pro{background:var(--pro)}
@@ -75,7 +81,7 @@ document.querySelectorAll('table.sortable').forEach(t=>{
   ths.forEach((th,ci)=>{ if(!th.classList.contains('s')) return;
     th.addEventListener('click',()=>{
       const asc = th.dataset.dir!=='asc'; ths.forEach(x=>x.removeAttribute('data-dir')); th.dataset.dir=asc?'asc':'desc';
-      const tb=t.tBodies[0], rows=[...tb.rows];
+      const tb=t.tBodies[0]; tb.querySelectorAll('tr.det').forEach(r=>r.remove()); const rows=[...tb.rows];
       const v=r=>{const c=r.cells[ci]; const d=c.dataset.v; if(d===undefined) return c.textContent.trim().toLowerCase();
         return d===''?null:(isNaN(+d)?d:+d)};
       rows.sort((a,b)=>{const x=v(a),y=v(b); if(x===null&&y===null)return 0; if(x===null)return 1; if(y===null)return -1;
