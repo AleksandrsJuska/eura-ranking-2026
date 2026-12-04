@@ -33,7 +33,7 @@ text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
 .stat b{display:block;font-size:22px}
 .stat span{color:var(--muted);font-size:13px}
-.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
+.tw{overflow:auto;max-height:80vh;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--green-25)}
@@ -46,6 +46,7 @@ a{color:var(--green-700)}
 td a{color:inherit}
 .y{color:var(--up);font-weight:600}.n{color:var(--down);font-weight:600}.m{color:var(--muted)}
 tr.mv td{background:rgba(255,196,0,.10)}
+.tw thead th{position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--line)}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--green-50);margin:0 2px}
 .tag.pro{background:var(--pro)}
 .note{background:var(--pro);border-radius:8px;padding:8px 12px;margin:8px 0 14px;font-size:14px}
