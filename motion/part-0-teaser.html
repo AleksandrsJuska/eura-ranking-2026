@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ETS 2027 explained · Part 0 · Teaser</title>
+<link rel="stylesheet" href="assets/motion.css">
+<style>
+  .old { position: absolute; left: 0; right: 0; top: 760px; display: grid; justify-items: center; gap: 46px; }
+  .old .chip { font-size: 96px; padding: 30px 70px; }
+  .old .chip { position: relative; }
+  .strike { position: absolute; left: -30px; right: -30px; top: 50%; height: 20px; margin-top: -10px; background: var(--yellow); border-radius: 10px; box-shadow: 0 0 30px rgb(248 203 70 / 60%); }
+  .list { position: absolute; left: 90px; right: 90px; top: 780px; display: grid; gap: 34px; }
+  .item { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 20px; padding: 40px 46px; border-left: 10px solid var(--green); }
+  .item .n { font-family: var(--heading); font-weight: 700; font-size: 110px; color: var(--yellow); line-height: 1; }
+  .item h3 { font-family: var(--heading); font-weight: 700; font-size: 82px; text-transform: uppercase; margin: 0; line-height: 1; }
+  .item p { margin: 12px 0 0; font-size: 36px; color: var(--green-200); }
+</style>
+</head>
+<body>
+<div class="stage" data-duration="17">
+
+  <!-- 1 · Title -->
+  <section class="scene dark" data-from="0" data-to="4">
+    <div class="center">
+      <p class="eyebrow" data-a="up@0.3">European Tour Series</p>
+      <h1 class="title xl glow" data-a="up@0.6:0.8">ETS 2027</h1>
+      <span class="stroke" data-a="stroke@1.3:0.7" data-base="skewX(-24deg)"></span>
+      <p class="lead" data-a="up@1.8">A new competitive structure</p>
+    </div>
+  </section>
+
+  <!-- 2 · Goodbye Pro / Contender -->
+  <section class="scene dark" data-from="4" data-to="7.6">
+    <p class="eyebrow" style="position:absolute;top:560px;left:0;right:0;text-align:center" data-a="up@4.3">After 2026, we say goodbye to</p>
+    <div class="old">
+      <span class="chip outline" data-a="pop@4.6 drop@6.4:0.9">Pro<i class="strike" data-a="wipe@5.4:0.4"></i></span>
+      <span class="chip outline" data-a="pop@4.9 dropl@6.5:0.9">Contender<i class="strike" data-a="wipe@5.7:0.4"></i></span>
+    </div>
+  </section>
+
+  <!-- 3 · Four big changes -->
+  <section class="scene dark" data-from="7.6" data-to="13.6">
+    <div class="content" style="top:300px">
+      <p class="eyebrow" data-a="up@7.8">What's new</p>
+      <h2 class="title" data-a="up@8">Four big changes</h2>
+      <span class="stroke" data-a="stroke@8.4" data-base="skewX(-24deg)"></span>
+    </div>
+    <div class="list">
+      <div class="card item" data-a="left@8.9"><span class="n">01</span><div><h3>One ranking</h3><p>Points belong to players</p></div></div>
+      <div class="card item" data-a="left@9.8"><span class="n">02</span><div><h3>Pro status</h3><p>Earned for a whole season</p></div></div>
+      <div class="card item" data-a="left@10.7"><span class="n">03</span><div><h3>New divisions</h3><p>Fixed sizes, a Champion tier of 48</p></div></div>
+      <div class="card item" data-a="left@11.6"><span class="n">04</span><div><h3>New points</h3><p>One points curve for the whole tour</p></div></div>
+    </div>
+  </section>
+
+  <!-- 4 · End card -->
+  <section class="scene dark" data-from="13.6" data-to="17">
+    <div class="center" style="gap:46px">
+      <img class="logo" src="assets/eura-logo-light.svg" alt="European Roundnet Association" data-a="pop@13.9:0.8">
+      <p class="series" style="margin:40px 0 0" data-a="up@14.4">ETS 2027 explained</p>
+      <p class="title md" style="margin:0" data-a="up@14.7">Part 1: One ranking</p>
+      <p class="lead" style="margin:0" data-a="up@15">Coming soon</p>
+      <p class="url" style="margin:60px 0 0" data-a="up@15.4">roundnet.eu</p>
+    </div>
+  </section>
+
+</div>
+<script src="assets/motion.js"></script>
+</body>
+</html>

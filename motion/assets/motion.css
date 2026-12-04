@@ -1,0 +1,134 @@
+/* ETS 2027 explained: shared style for the motion series.
+   Values from the website rebuild's design tokens (website rebuild/site/src/styles/tokens.css),
+   scaled for a 1080×1920 frame. */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); }
+
+:root {
+  --dark: #36352f;
+  --dark-900: #1c1b17;
+  --green: #78a964;
+  --green-50: #e7f3e2;
+  --green-100: #d0e1ca;
+  --green-200: #c6d9bf;
+  --green-300: #a9c99c;
+  --green-700: #416732;
+  --green-800: #385a2b;
+  --yellow: #f8cb46;
+  --cream-50: #fffdf8;
+  --cream-100: #fbf7e6;
+  --cream-200: #f4efdc;
+  --cream-400: #e3dec9;
+  --stone-600: #5e5a50;
+  --div-1: #0f2f00;
+  --div-2: #1e420d;
+  --div-3: #2d561c;
+  --gradient: linear-gradient(90deg, var(--green), var(--yellow));
+  --glow-text: 0 0 36px rgb(255 255 255 / 45%);
+  --shadow-lg: 0 26px 70px rgb(54 53 47 / 14%);
+  --heading: 'Barlow Condensed', 'Arial Narrow', arial, sans-serif;
+  --body: 'Inter', 'Segoe UI', arial, sans-serif;
+  --slant: 120px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0b0b09; overflow: hidden; }
+
+.stage {
+  position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+  transform-origin: 0 0; overflow: hidden;
+  font-family: var(--body); color: var(--dark); background: var(--cream-100);
+}
+.stage * { will-change: transform, opacity; }
+
+/* ── Scenes ── */
+.scene { position: absolute; inset: 0; }
+.scene.dark { background: var(--dark-900) url('court-rings.svg') 0 0 / 5632px 8448px repeat-y; color: var(--cream-100); }
+.scene.light { background: var(--cream-100); }
+
+/* The dark band at the top of a light scene, with the site's slanted lower edge. */
+.band {
+  position: absolute; left: 0; top: 0; width: 100%; padding: 150px 90px calc(var(--slant) + 70px);
+  background: var(--dark-900) url('court-rings.svg') 0 0 / 5632px 8448px repeat-y; color: var(--cream-100);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+}
+.content { position: absolute; left: 90px; right: 90px; }
+.center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 90px; }
+
+/* ── Type ── */
+.eyebrow {
+  font-family: var(--body); font-weight: 600; font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green-700); margin: 0 0 24px;
+}
+.dark .eyebrow, .band .eyebrow { color: var(--green-300); }
+.title {
+  font-family: var(--heading); font-weight: 700; text-transform: uppercase; line-height: 0.95;
+  font-size: 150px; margin: 0;
+}
+.title.xl { font-size: 230px; }
+.title.md { font-size: 112px; }
+.stroke {
+  display: block; width: 150px; height: 18px; margin-top: 34px; background: var(--gradient);
+  box-shadow: var(--glow-text); transform-origin: 0 50%;
+}
+.center .stroke { transform-origin: 50% 50%; }
+.lead { font-size: 46px; line-height: 1.35; margin: 40px 0 0; font-weight: 500; }
+.dark .lead, .band .lead { color: var(--green-200); }
+.caption { font-size: 40px; line-height: 1.4; color: var(--stone-600); margin: 0; }
+.caption b { color: var(--dark); }
+.hl { color: var(--yellow); }
+.light .hl { color: var(--green-700); }
+.band .hl { color: var(--yellow); }
+.glow { color: #fff; text-shadow: var(--glow-text); }
+.num { font-family: var(--heading); font-weight: 700; }
+.note {
+  position: absolute; right: 90px; font-size: 26px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-weight: 600; color: var(--stone-600);
+}
+
+/* ── Cards and chips ── */
+.card {
+  background: var(--cream-50); border-radius: 30px; box-shadow: var(--shadow-lg); padding: 44px 50px;
+  border: 2px solid var(--cream-400);
+}
+.dark .card { background: rgb(255 255 255 / 5%); border-color: rgb(255 255 255 / 12%); box-shadow: none; color: var(--cream-100); }
+.chip {
+  display: inline-flex; align-items: center; gap: 18px; border-radius: 999px; padding: 22px 44px;
+  font-family: var(--heading); font-weight: 700; font-size: 60px; text-transform: uppercase; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.chip.green { background: var(--green); color: var(--dark-900); }
+.chip.yellow { background: var(--yellow); color: var(--dark-900); }
+.chip.dark { background: var(--dark-900); color: var(--cream-100); }
+.chip.outline { border: 4px solid var(--cream-400); color: var(--cream-100); }
+.light .chip.outline { color: var(--dark); border-color: var(--stone-600); }
+.player {
+  display: grid; justify-items: center; gap: 14px; background: var(--cream-50); border: 2px solid var(--cream-400);
+  border-radius: 30px; padding: 40px 30px; box-shadow: var(--shadow-lg); min-width: 360px;
+}
+.player .avatar {
+  width: 130px; height: 130px; border-radius: 50%; background: var(--green-50);
+  border: 6px solid var(--green); display: grid; place-items: center;
+  font-family: var(--heading); font-weight: 700; font-size: 66px; color: var(--green-800);
+}
+.player .name { font-family: var(--heading); font-weight: 700; font-size: 54px; text-transform: uppercase; }
+.player .pts { font-family: var(--heading); font-weight: 700; font-size: 80px; color: var(--green-700); line-height: 1; }
+.player .pts small { font-size: 36px; color: var(--stone-600); margin-left: 8px; }
+
+/* ── End card ── */
+.logo { width: 620px; height: auto; }
+.series { font-family: var(--heading); font-weight: 600; font-size: 46px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-300); }
+.url { font-family: var(--heading); font-weight: 700; font-size: 58px; color: var(--yellow); letter-spacing: 0.04em; }
+
+/* ── Player controls (hidden when recording) ── */
+.controls {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+  background: rgb(28 27 23 / 92%); color: #fbf7e6; padding: 10px 16px; border-radius: 999px;
+  font: 600 14px/1 'Inter', sans-serif; box-shadow: 0 6px 20px rgb(0 0 0 / 40%); z-index: 10;
+}
+.controls button {
+  background: #78a964; color: #1c1b17; border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; cursor: pointer;
+}
+.controls input { width: min(46vw, 420px); accent-color: #78a964; }
+.controls .time { min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
